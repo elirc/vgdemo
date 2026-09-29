@@ -1,0 +1,24 @@
+# port-parity contract  target=ts  base=http://localhost:4391
+
+PASS    C01 login with wrong password | TS contract: 401 | ts: 401
+PASS    C02 GET /auth/me with a tampered token | TS contract: 401 | ts: 401
+DIVERGE C03 create worker with salaryAmount = -5 | TS contract: 400 | ts: 500
+DIVERGE C04 create worker with salaryCurrency = "DOLLARS" | TS contract: 400 | ts: 500
+PASS    C05 client admin creates a worker in own org | TS contract: 201 | ts: 201
+PASS    C06 activate worker with incomplete onboarding | TS contract: 400 | ts: 400
+PASS    C07 CLIENT_ADMIN approves an onboarding task | TS contract: 403 | ts: 403
+DIVERGE C08 timesheet with regularHours = 81 | TS contract: 400 | ts: 500
+PASS    C09 approve a timesheet that was never submitted | TS contract: 400 | ts: 400
+PASS    C10 payroll run with periodEnd < periodStart | TS contract: 400 | ts: 400
+PASS    C11 client admin creates payroll run for another org | TS contract: 403 | ts: 403
+PASS    C12 calculate a payroll run that does not exist | TS contract: 404 | ts: 404
+PASS    C13 create payroll run | TS contract: 201 | ts: 201
+PASS    C14 lock a DRAFT payroll run | TS contract: 400 | ts: 400
+PASS    C15 calculate DRAFT payroll run | TS contract: 200 | ts: 200
+PASS    C16 CLIENT_ADMIN approves own org payroll | TS contract: 403 | ts: 403
+PASS    C17 PLATFORM_ADMIN approves CALCULATED payroll (or it was already approved above) | TS contract: 200 | ts: 200
+PASS    C18 lock APPROVED payroll run | TS contract: 200 | ts: 200
+PASS    C19 recalculate a LOCKED payroll run | TS contract: 400 | ts: 400
+PASS    C20 LOCKED run still reads LOCKED afterwards | TS contract: LOCKED | ts: LOCKED
+
+17/20 checks match the TS contract; 3 diverge; 0 route drifts.

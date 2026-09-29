@@ -1,0 +1,28 @@
+# port-parity contract  target=dotnet  base=http://localhost:5391
+
+PASS    C01 login with wrong password | TS contract: 401 | dotnet: 401
+PASS    C02 GET /auth/me with a tampered token | TS contract: 401 | dotnet: 401
+DIVERGE C03 create worker with salaryAmount = -5 | TS contract: 400 | dotnet: 201
+DIVERGE C04 create worker with salaryCurrency = "DOLLARS" | TS contract: 400 | dotnet: 201
+PASS    C05 client admin creates a worker in own org | TS contract: 201 | dotnet: 201
+PASS    C06 activate worker with incomplete onboarding | TS contract: 400 | dotnet: 400
+DIVERGE C07 CLIENT_ADMIN approves an onboarding task | TS contract: 403 | dotnet: 200
+PASS    C08 timesheet with regularHours = 81 | TS contract: 400 | dotnet: 400
+DIVERGE C09 approve a timesheet that was never submitted | TS contract: 400 | dotnet: 200
+PASS    C10 payroll run with periodEnd < periodStart | TS contract: 400 | dotnet: 400
+DIVERGE C11 client admin creates payroll run for another org | TS contract: 403 | dotnet: 400
+DIVERGE C12 calculate a payroll run that does not exist | TS contract: 404 | dotnet: 400
+PASS    C13 create payroll run | TS contract: 201 | dotnet: 201
+PASS    C14 lock a DRAFT payroll run | TS contract: 400 | dotnet: 400
+PASS    C15 calculate DRAFT payroll run | TS contract: 200 | dotnet: 200
+DIVERGE C16 CLIENT_ADMIN approves own org payroll | TS contract: 403 | dotnet: 200
+PASS    C17 PLATFORM_ADMIN approves CALCULATED payroll (or it was already approved above) | TS contract: 200 | dotnet: 200
+PASS    C18 lock APPROVED payroll run | TS contract: 200 | dotnet: 200
+PASS    C19 recalculate a LOCKED payroll run | TS contract: 400 | dotnet: 400
+PASS    C20 LOCKED run still reads LOCKED afterwards | TS contract: LOCKED | dotnet: LOCKED
+
+ROUTE-DRIFT (original route missing on target; retried with the port's route):
+  POST /api/onboarding-tasks/:id/approve  ->  PATCH /api/onboarding-tasks/:id/approve
+  POST /api/timesheets/:id/approve  ->  PATCH /api/timesheets/:id/approve
+
+13/20 checks match the TS contract; 7 diverge; 2 route drifts.
