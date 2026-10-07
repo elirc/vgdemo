@@ -1,6 +1,7 @@
 # INC-001 — A LOCKED payroll run is CALCULATED again
 
 **Branch:** `training/incidents/001-locked-payroll-reopened` (one commit on top of the baseline)
+(Not in a fresh clone: create it from `main` and apply the diff under "Suspect change"; see `training/README.md`.)
 **Severity:** SEV-2 (money: an invoice no longer matches the run it was issued for)
 **Time box:** 45 min diagnosis + 30 min fix and test
 

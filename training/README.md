@@ -7,6 +7,13 @@
 Git: this folder had no `.git`. A baseline was committed first (`61367ad chore: baseline snapshot before training`).
 Answers are sealed in `_answers/`. Don't open a file there until you've finished the matching exercise.
 
+**In a fresh clone of `elirc/vgdemo`:** `origin` has only `main`; the baseline `61367ad` and the two `training/incidents/*`
+branches were local and are not in this history, and the default branch is `main` (read "master" in these files as `main`).
+Both incident briefs contain the full diff of the bad change, so you can recreate each branch yourself:
+`git worktree add -b training/incidents/001-locked-payroll-reopened <scratch>/inc-001 main`, apply the brief's diff to
+`globalhire-lite/migrated-dotnet/src/GlobalHireLite.Api/Services/PayrollService.cs` (the guard it replaces is at line 37 on
+`main`) or, for INC-002, to the files its diff names, and commit. The `_answers/` text still matches once you have done that.
+
 ## Suggested order (about 7 h)
 
 | # | Exercise | Time | Answer |

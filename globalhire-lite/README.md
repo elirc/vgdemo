@@ -12,7 +12,37 @@ It is built for a mid-level SWE interview walkthrough. The goal is clean archite
 - Testing: Vitest, React Testing Library
 - Tooling: npm workspaces, ESLint, Prettier, dotenv, Prisma seed script
 
+## Code Status
+
+The TypeScript implementation this README describes is **commented out**: all 87 source files under
+`apps/` and `packages/` plus the root `.eslintrc.cjs` (81 `.ts`/`.tsx` files, the Prisma schema,
+`index.html`, `index.css`, `packages/shared/src/index.js` and two `.cjs` configs)
+start with `// MIGRATION_NOTE: Original implementation commented out during C#/.NET migration` and every
+line after it is prefixed with `//`. The live code is the C#/.NET port in
+[`migrated-dotnet/`](migrated-dotnet/README.md): an ASP.NET Core minimal API over an in-memory store
+(`migrated-dotnet/src/GlobalHireLite.Api/Infrastructure/InMemoryGlobalHireStore.cs`) plus a small React
+client. The rest of this README is kept as the description of the original design, which most of the
+docs in `docs/` and `fable/` analyze.
+
 ## Run Locally
+
+### The live code (.NET)
+
+Follow [`migrated-dotnet/README.md`](migrated-dotnet/README.md): `dotnet run` in
+`migrated-dotnet/src/GlobalHireLite.Api`, `npm install && npm run dev` in
+`migrated-dotnet/src/GlobalHireLite.Web`. The client calls `http://localhost:5000/api` unless
+`VITE_API_BASE_URL` is set (`migrated-dotnet/src/GlobalHireLite.Web/src/api.ts:1`), and the API allows
+CORS from `http://localhost:5173` (`migrated-dotnet/src/GlobalHireLite.Api/Program.cs:13-22`). Demo
+logins there are `admin@globalhire.test` and `client@globalhire.test`, password `password123`
+(`InMemoryGlobalHireStore.cs:68`, `:76`; the default `Password` in `Domain/Entities.cs:7`).
+
+### The original TypeScript stack (does not run as committed)
+
+These were the original steps. They fail today because the sources are comments; the
+`apps/api/.env.example` they copy is present (database URL, JWT secret and expiry, web origin, port 4000).
+To revive the stack you would first have to strip the `// ` prefixes; there is no pre-migration commit to
+restore from (`training/review/port-parity/tools/restore-ts-oracle.mjs` automates that for the
+port-parity exercise).
 
 ```bash
 cd globalhire-lite
@@ -28,7 +58,7 @@ npm run dev
 - Web: http://localhost:5173
 - API health: http://localhost:4000/api/health
 
-## Demo Accounts
+## Demo Accounts (original TypeScript seed)
 
 All demo users use password `Password123!`.
 

@@ -1,6 +1,7 @@
 # INC-002 — A new hire was not paid, and nothing failed
 
 **Branch:** `training/incidents/002-worker-missing-from-payroll` (one commit on top of the baseline)
+(Not in a fresh clone: create it from `main` and apply the diff under "Suspect change"; see `training/README.md`.)
 **Severity:** SEV-2 (a worker went unpaid; EOR compliance exposure in Canada)
 **Time box:** 45 min diagnosis + 30 min fix and test
 
